@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171014">
+  <meta name="description" content="Tự chọn linh kiện và tính tổng chi phí cấu hình PC tại Nanally PC - Computer.">
+  <title>Tự build PC — Nanally PC - Computer</title>
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="256x256">
+  <link rel="stylesheet" href="ass/style.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <div class="top-links"><a href="index.html">Trang chủ</a><a href="index.html#benefits">Giới thiệu</a></div>
+      <span class="top-note">Ưu đãi tốt mỗi ngày · Giao hàng toàn quốc</span>
+      <a href="tel:0866758960">☎ Hotline: 0866758960</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap header-main">
+      <a class="brand" href="index.html" aria-label="Nanally PC - Computer trang chủ">
+        <span class="brand-mark">NP</span>
+        <span><span class="brand-name">NANALLY <span>PC</span></span><span class="brand-caption"> COMPUTER</span></span>
+      </a>
+      <a class="header-contact" href="Chinh-sach.html">🛡 &nbsp; Chính sách bảo hành</a>
+    </div>
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a href="index.html">Trang chủ</a>
+        <a class="active" href="buildpc.html" aria-current="page">Build PC</a>
+        <a href="Chinh-sach.html">Chính sách bảo hành</a>
+        <a href="lienhe.html">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap build-page">
+    <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span> / </span><span>Build PC</span></nav>
+    <section class="build-heading">
+      <span class="eyebrow"><i></i> TỰ TAY CHỌN LINH KIỆN</span>
+      <h1>Xây dựng cấu hình PC</h1>
+      <p>Chọn linh kiện bạn muốn. Tổng chi phí sẽ được cập nhật ngay khi thay đổi lựa chọn.</p>
+    </section>
+
+    <div class="builder-layout">
+      <section class="builder-panel" aria-labelledby="partsTitle">
+        <div class="builder-panel-heading"><div><h2 id="partsTitle">Linh kiện của bạn</h2><p>Chưa chọn linh kiện sẽ không được tính vào tổng tiền.</p></div><button class="builder-reset" id="resetBuild" type="button">Xóa lựa chọn</button></div>
+        <div class="part-list">
+          <div class="part-row"><label for="cpu">⚡ <span><strong>Bộ vi xử lý</strong><small>CPU</small></span></label><select id="cpu" data-part="cpu" aria-label="Chọn bộ vi xử lý"></select></div>
+          <div class="part-row"><label for="mainboard">🔌 <span><strong>Bo mạch chủ</strong><small>Mainboard</small></span></label><select id="mainboard" data-part="mainboard" aria-label="Chọn bo mạch chủ"></select></div>
+          <div class="part-row"><label for="ram">💾 <span><strong>Bộ nhớ trong</strong><small>RAM</small></span></label><select id="ram" data-part="ram" aria-label="Chọn RAM"></select></div>
+          <div class="part-row"><label for="gpu">🎮 <span><strong>Card đồ họa</strong><small>GPU</small></span></label><select id="gpu" data-part="gpu" aria-label="Chọn card đồ họa"></select></div>
+          <div class="part-row"><label for="storage">📀 <span><strong>Lưu trữ</strong><small>SSD</small></span></label><select id="storage" data-part="storage" aria-label="Chọn ổ lưu trữ"></select></div>
+          <div class="part-row"><label for="psu">🔋 <span><strong>Nguồn máy tính</strong><small>PSU</small></span></label><select id="psu" data-part="psu" aria-label="Chọn nguồn máy tính"></select></div>
+          <div class="part-row"><label for="case">🖥️ <span><strong>Vỏ máy</strong><small>Case</small></span></label><select id="case" data-part="case" aria-label="Chọn vỏ máy"></select></div>
+          <div class="part-row"><label for="cooler">❄️ <span><strong>Tản nhiệt CPU</strong><small>Cooler</small></span></label><select id="cooler" data-part="cooler" aria-label="Chọn tản nhiệt CPU"></select></div>
+        </div>
+        <p class="build-notice">Giá hiển thị là giá tham khảo. Cấu hình có thể cần kiểm tra tương thích giữa các linh kiện trước khi đặt hàng.</p>
+      </section>
+
+      <aside class="build-summary" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle">Cấu hình đã chọn</h2>
+        <p class="summary-caption" id="selectionCount" aria-live="polite">Chưa chọn linh kiện</p>
+        <ul class="summary-list" id="summaryList"><li class="summary-empty">Các linh kiện bạn chọn sẽ hiện ở đây.</li></ul>
+        <div class="summary-total"><span>Tổng tạm tính</span><strong id="totalPrice" aria-live="polite">0₫</strong></div>
+        <a class="btn summary-contact" href="index.html#contact">Liên hệ tư vấn cấu hình &nbsp; →</a>
+        <p class="summary-footnote">Tổng tiền chưa bao gồm phí lắp ráp, vận chuyển hoặc ưu đãi (nếu có).</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html" aria-label="Nanally PC - Computer trang chủ"><span class="brand-mark">NP</span><span><span class="brand-name">NANALLY <span>PC</span></span><span class="brand-caption"> COMPUTER</span></span></a><p>Đồng hành cùng bạn xây dựng góc máy mơ ước với linh kiện máy tính và dịch vụ tận tâm.</p></div>
+        <div><h4>Khám phá</h4><a href="index.html#products">Sản phẩm</a><a href="buildpc.html">Build PC</a></div>
+        <div><h4>Hỗ trợ khách hàng</h4><a href="Chinh-sach.html">Chính sách bảo hành</a><a href="index.html#contact">Liên hệ</a></div>
+        <div><h4>Liên hệ</h4><a href="tel:0866758960">☎ Hotline: 0866758960</a><a href="mailto:hello@gearhub.vn">✉ Email hỗ trợ</a></div>
+      </div>
+      <div class="copyright">© 2027 Nanally PC - Computer. Linh kiện chuẩn — trải nghiệm đỉnh.</div>
+    </div>
+  </footer>
+  <script src="ass/buildpc.js" defer></script>
+</body>
+</html>

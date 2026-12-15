@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171014">
+  <meta name="description" content="Danh mục này hiện chưa có trang sản phẩm tại Nanally PC - Computer.">
+  <title>404 — Danh mục chưa có — Nanally PC - Computer</title>
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="256x256">
+  <link rel="stylesheet" href="ass/style.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <div class="top-links"><a href="index.html">Trang chủ</a><a href="index.html#categories">Danh mục</a><a href="lienhe.html">Liên hệ</a></div>
+      <span class="top-note">Nanally PC - Computer · Linh kiện máy tính</span>
+      <a href="tel:0866758960">☎ Hotline: 0866758960</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap header-main">
+      <a class="brand" href="index.html" aria-label="Nanally PC - Computer trang chủ">
+        <span class="brand-mark">NP</span>
+        <span><span class="brand-name">NANALLY <span>PC</span></span><span class="brand-caption"> COMPUTER</span></span>
+      </a>
+      <a class="header-contact" href="buildpc.html">✦ &nbsp; Build PC</a>
+    </div>
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#categories">Danh mục</a>
+        <a href="buildpc.html">Build PC</a>
+        <a href="Chinh-sach.html">Chính sách bảo hành</a>
+        <a href="lienhe.html">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap not-found-page">
+    <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span> / </span><span>404</span></nav>
+    <section class="not-found-card" aria-labelledby="notFoundTitle">
+      <span class="not-found-code" aria-hidden="true">404</span>
+      <span class="eyebrow not-found-eyebrow"><i></i> TRANG CHƯA SẴN SÀNG</span>
+      <h1 id="notFoundTitle">Danh mục đang được cập nhật</h1>
+      <p id="missingCategory" aria-live="polite">Trang bạn tìm kiếm hiện chưa có nội dung. Hãy quay lại danh mục để xem các sản phẩm đang có.</p>
+      <div class="not-found-actions">
+        <a class="btn not-found-primary" href="index.html#categories">Xem danh mục &nbsp; →</a>
+        <a class="btn not-found-secondary" href="index.html">Về trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html" aria-label="Nanally PC - Computer trang chủ"><span class="brand-mark">NP</span><span><span class="brand-name">NANALLY <span>PC</span></span><span class="brand-caption"> COMPUTER</span></span></a><p>Đồng hành cùng bạn xây dựng góc máy mơ ước với linh kiện máy tính và dịch vụ tận tâm.</p></div>
+        <div><h4>Khám phá</h4><a href="index.html#products">Sản phẩm</a><a href="buildpc.html">Build PC</a></div>
+        <div><h4>Hỗ trợ khách hàng</h4><a href="Chinh-sach.html">Chính sách bảo hành</a><a href="lienhe.html">Thông tin liên hệ</a></div>
+        <div><h4>Liên hệ</h4><a href="tel:0866758960">☎ Hotline: 0866758960</a><a href="mailto:ngobaolong.vn@gmail.com">✉ ngobaolong.vn@gmail.com</a></div>
+      </div>
+      <div class="copyright">© 2027 Nanally PC - Computer. Linh kiện chuẩn — trải nghiệm đỉnh.</div>
+    </div>
+  </footer>
+  <script>
+    const category = new URLSearchParams(window.location.search).get("category");
+    if (category) {
+      document.getElementById("missingCategory").textContent = `Danh mục "${category}" hiện chưa có trang riêng. Vui lòng quay lại để xem các sản phẩm đang có.`;
+      document.title = `404 — ${category} — Nanally PC - Computer`;
+    }
+  </script>
+</body>
+</html>
