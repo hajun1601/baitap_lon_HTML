@@ -1,43 +1,72 @@
-const parts = {
-  cpu: [
-    { name: "Intel Core i5-14400F", price: 4290000 },
-    { name: "AMD Ryzen 5 7600", price: 4990000 }
-  ],
-  mainboard: [
-    { name: "MSI B760M Gaming Plus WiFi DDR5", price: 3290000 },
-    { name: "Gigabyte B650M Gaming WiFi", price: 3590000 }
-  ],
-  ram: [
-    { name: "Kingston Fury Beast RGB 16GB DDR5 5600MHz", price: 1490000 },
-    { name: "Kingston Fury Beast 32GB DDR5 5600MHz", price: 2690000 }
-  ],
-  gpu: [
-    { name: "Gigabyte GeForce RTX 3060 Gaming OC 12GB", price: 7490000 },
-    { name: "ASUS Dual GeForce RTX 4060 OC 8GB", price: 8290000 }
-  ],
-  storage: [
-    { name: "WD Black SN770 1TB NVMe", price: 1890000 },
-    { name: "Samsung 990 EVO Plus 1TB NVMe", price: 2390000 }
-  ],
-  psu: [
-    { name: "Nguồn 650W 80 Plus Bronze", price: 1290000 },
-    { name: "Nguồn 750W 80 Plus Gold", price: 2190000 }
-  ],
-  case: [
-    { name: "Vỏ case mATX mặt kính", price: 990000 },
-    { name: "Vỏ case ATX airflow", price: 1590000 }
-  ],
-  cooler: [
-    { name: "Tản nhiệt khí tower 120mm", price: 590000 },
-    { name: "Tản nhiệt nước AIO 240mm", price: 1890000 }
-  ]
+const STORAGE_KEY = "nanallyCustomProducts";
+const fallbackParts = {
+  cpu: [],
+  mainboard: [],
+  ram: [],
+  gpu: [],
+  storage: [],
+  psu: [],
+  case: [],
+  cooler: []
 };
+const defaultManagedProducts = [
+  { id:"1",category:"cpu",name:"Intel Core i5-14400F",brand:"Intel",price:4290000 },
+  { id:"2",category:"gpu",name:"ASUS Dual RTX 4060 OC 8GB",brand:"ASUS",price:8290000 },
+  { id:"3",category:"mainboard",name:"MSI B760M Gaming Plus WiFi DDR5",brand:"MSI",price:3290000 },
+  { id:"4",category:"ram",name:"Kingston Fury Beast RGB 16GB DDR5",brand:"Kingston",price:1490000 },
+  { id:"5",category:"storage",name:"Samsung 990 EVO Plus 1TB NVMe",brand:"Samsung",price:2390000 },
+  { id:"6",category:"cpu",name:"AMD Ryzen 5 7600",brand:"AMD",price:4990000 },
+  { id:"7",category:"gpu",name:"Gigabyte RTX 3060 Gaming OC 12GB",brand:"Gigabyte",price:7490000 },
+  { id:"8",category:"storage",name:"WD Black SN770 1TB NVMe",brand:"Western Digital",price:1890000 },
+  { id:"9",category:"psu",name:"Corsair RM750e 750W 80 Plus Gold",brand:"Corsair",price:2490000 },
+  { id:"10",category:"case",name:"Cooler Master MasterBox Q300L",brand:"Cooler Master",price:990000 },
+  { id:"11",category:"cooler",name:"DeepCool AK400 Air Cooler",brand:"DeepCool",price:690000 },
+  { id:"12",category:"laptop",name:"ASUS TUF Gaming F15",brand:"ASUS",price:21990000 },
+  { id:"13",category:"laptop",name:"Lenovo ThinkPad E14 Gen 5",brand:"Lenovo",price:16990000 },
+  { id:"14",category:"other",name:"LG UltraGear 27GN600 27 inch",brand:"LG",price:4990000 },
+  { id:"15",category:"other",name:"Logitech G Pro TKL Mechanical",brand:"Logitech",price:2590000 }
+];
+
+function getManagedProducts() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(stored)) return defaultManagedProducts;
+    const existingIds = new Set(stored.map(item => String(item.id)));
+    return [
+      ...stored,
+      ...defaultManagedProducts.filter(item => !existingIds.has(String(item.id)))
+    ];
+  } catch (error) {
+    return [];
+  }
+}
+
+function getPartsByCategory(products) {
+  const parts = { ...fallbackParts };
+
+  products.forEach(product => {
+    const category = String(product.category || "").toLowerCase();
+    if (!Object.prototype.hasOwnProperty.call(parts, category)) return;
+    if (!Number.isFinite(Number(product.price)) || Number(product.price) < 0) return;
+
+    parts[category].push({
+      id: product.id,
+      name: product.name,
+      brand: product.brand || "",
+      price: Number(product.price),
+      image: product.image || ""
+    });
+  });
+
+  return parts;
+}
 
 const money = value => new Intl.NumberFormat("vi-VN").format(value) + "₫";
 const selects = Array.from(document.querySelectorAll("[data-part]"));
 const summaryList = document.getElementById("summaryList");
 const totalPrice = document.getElementById("totalPrice");
 const selectionCount = document.getElementById("selectionCount");
+const parts = getPartsByCategory(getManagedProducts());
 
 function renderBuild() {
   const selected = selects
@@ -45,8 +74,9 @@ function renderBuild() {
       const option = select.selectedOptions[0];
       return option && option.value !== "" ? {
         label: select.closest(".part-row").querySelector("strong").textContent,
-        name: option.textContent,
-        price: Number(option.value)
+        name: option.dataset.name || option.textContent,
+        price: Number(option.value),
+        productId: option.dataset.productId || ""
       } : null;
     })
     .filter(Boolean);
@@ -57,16 +87,39 @@ function renderBuild() {
     ? `Đã chọn ${selected.length}/${selects.length} linh kiện`
     : "Chưa chọn linh kiện";
   summaryList.innerHTML = selected.length
-    ? selected.map(item => `<li><span><small>${item.label}</small>${item.name}</span><strong>${money(item.price)}</strong></li>`).join("")
+    ? selected.map(item => `
+      <li>
+        <span><small>${item.label}</small>${item.name}</span>
+        <strong>${money(item.price)}</strong>
+      </li>`).join("")
     : '<li class="summary-empty">Các linh kiện bạn chọn sẽ hiện ở đây.</li>';
 }
 
 selects.forEach(select => {
-  const options = parts[select.dataset.part];
+  const category = select.dataset.part;
+  const options = parts[category] || [];
   select.innerHTML = '<option value="">Không chọn</option>' +
-    options.map(part => `<option value="${part.price}">${part.name} — ${money(part.price)}</option>`).join("");
+    options.map(part => {
+      const label = part.brand ? `${part.brand} ${part.name}` : part.name;
+      return `<option value="${part.price}" data-name="${escapeAttribute(label)}" data-product-id="${escapeAttribute(part.id)}">${escapeHTML(label)} — ${money(part.price)}</option>`;
+    }).join("");
+
+  if (!options.length) {
+    select.insertAdjacentHTML("beforeend", '<option value="" disabled>Chưa có sản phẩm trong danh mục này</option>');
+  }
+
   select.addEventListener("change", renderBuild);
 });
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function escapeAttribute(value) {
+  return escapeHTML(value);
+}
 
 document.getElementById("resetBuild").addEventListener("click", () => {
   selects.forEach(select => { select.value = ""; });
@@ -79,9 +132,11 @@ const buildContactSummary = document.getElementById("buildContactSummary");
 
 function openBuildContact() {
   const selected = Array.from(selects)
-    .map((select, index) => select.value !== ""
-      ? selects[index].closest(".part-row").querySelector("strong").textContent + ": " + select.selectedOptions[0].textContent
-      : "")
+    .map(select => {
+      if (select.value === "") return "";
+      const label = select.closest(".part-row").querySelector("strong").textContent;
+      return `${label}: ${select.selectedOptions[0].dataset.name || select.selectedOptions[0].textContent}`;
+    })
     .filter(Boolean);
 
   if (!selected.length) {
