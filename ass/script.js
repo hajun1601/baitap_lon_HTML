@@ -1,13 +1,36 @@
-const products = [
-  { id: 1, category: "cpu", type: "Bộ vi xử lý", name: "Intel Core i5-14400F — 10 nhân, hiệu năng gaming mạnh mẽ", price: 4290000, oldPrice: 4890000, rating: "★★★★★", reviews: 128, badge: "GIẢM 12%", icon: "⚡", image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=600&q=80" },
-  { id: 2, category: "gpu", type: "Card đồ họa", name: "ASUS Dual GeForce RTX 4060 OC 8GB — mát mẻ, mạnh mẽ", price: 8290000, oldPrice: 8990000, rating: "★★★★★", reviews: 86, badge: "BÁN CHẠY", icon: "🎮", image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80" },
-  { id: 3, category: "mainboard", type: "Bo mạch chủ", name: "MSI B760M Gaming Plus WiFi DDR5 — kết nối thế hệ mới", price: 3290000, oldPrice: 3590000, rating: "★★★★☆", reviews: 54, badge: "", icon: "🔌", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" },
-  { id: 4, category: "ram", type: "Bộ nhớ RAM", name: "Kingston Fury Beast RGB 16GB DDR5 5600MHz", price: 1490000, oldPrice: 1790000, rating: "★★★★★", reviews: 73, badge: "GIÁ TỐT", icon: "💾", image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=600&q=80" },
-  { id: 5, category: "storage", type: "Ổ cứng SSD", name: "Samsung 990 EVO Plus 1TB NVMe PCIe Gen 4.0", price: 2390000, oldPrice: 2690000, rating: "★★★★★", reviews: 91, badge: "", icon: "📀", image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" },
-  { id: 6, category: "cpu", type: "Bộ vi xử lý", name: "AMD Ryzen 5 7600 — 6 nhân 12 luồng, socket AM5", price: 4990000, oldPrice: 5490000, rating: "★★★★★", reviews: 64, badge: "HOT", icon: "⚡", image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=600&q=80" },
-  { id: 7, category: "gpu", type: "Card đồ họa", name: "Gigabyte GeForce RTX 3060 Gaming OC 12GB", price: 7490000, oldPrice: 8190000, rating: "★★★★☆", reviews: 112, badge: "", icon: "🎮", image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80" },
-  { id: 8, category: "storage", type: "Ổ cứng SSD", name: "WD Black SN770 1TB NVMe — tốc độ đọc 5.150 MB/s", price: 1890000, oldPrice: 2190000, rating: "★★★★★", reviews: 47, badge: "", icon: "📀", image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" }
+const defaultProducts = [
+  { id:"1",category:"cpu",type:"Bộ vi xử lý",name:"Intel Core i5-14400F",price:4290000,oldPrice:4890000,badge:"GIẢM 12%",brand:"Intel",tags:["CPU","gaming","Intel"],description:"CPU 10 nhân cho gaming và làm việc đa nhiệm.",introduction:"Hiệu năng mạnh mẽ với 10 nhân, phù hợp build PC gaming tầm trung đến cao.",image:"https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=85" },
+  { id:"2",category:"gpu",type:"Card đồ họa",name:"ASUS Dual RTX 4060 OC 8GB",price:8290000,oldPrice:8990000,badge:"BÁN CHẠY",brand:"ASUS",tags:["GPU","gaming","ASUS","RTX"],description:"Card đồ họa RTX 4060 8GB cho gaming Full HD.",introduction:"Thiết kế Dual mát mẻ, tối ưu hiệu suất và tiết kiệm điện cho các cấu hình gaming hiện đại.",image:"https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=85" },
+  { id:"3",category:"mainboard",type:"Bo mạch chủ",name:"MSI B760M Gaming Plus WiFi DDR5",price:3290000,oldPrice:3590000,badge:"",brand:"MSI",tags:["mainboard","gaming","DDR5","WiFi"],description:"Mainboard mATX socket LGA1700 hỗ trợ DDR5.",introduction:"Bản phối hợp linh kiện Intel thế hệ mới với WiFi tích hợp và khả năng mở rộng tốt.",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=85" },
+  { id:"4",category:"ram",type:"Bộ nhớ RAM",name:"Kingston Fury Beast RGB 16GB DDR5",price:1490000,oldPrice:1790000,badge:"GIÁ TỐT",brand:"Kingston",tags:["RAM","DDR5","RGB","gaming"],description:"RAM DDR5 16GB 5600MHz với đèn RGB.",introduction:"Tăng tốc đa nhiệm và khả năng phản hồi hệ thống cho PC gaming và sáng tạo.",image:"https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=85" },
+  { id:"5",category:"storage",type:"Ổ cứng SSD",name:"Samsung 990 EVO Plus 1TB NVMe",price:2390000,oldPrice:2690000,badge:"",brand:"Samsung",tags:["SSD","NVMe","PCIe","lưu trữ"],description:"SSD NVMe 1TB tốc độ cao cho hệ điều hành và game.",introduction:"Tốc độ đọc ghi nhanh, độ bền tốt và thiết kế gọn nhẹ cho cả máy tính để bàn lẫn laptop.",image:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=85" },
+  { id:"6",category:"cpu",type:"Bộ vi xử lý",name:"AMD Ryzen 5 7600",price:4990000,oldPrice:5490000,badge:"HOT",brand:"AMD",tags:["CPU","gaming","AMD","AM5"],description:"CPU AM5 6 nhân 12 luồng cho hiệu năng cân bằng.",introduction:"Kiến trúc hiện đại, hiệu năng gaming mạnh và đủ sức cho công việc sáng tạo cơ bản.",image:"https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=85" },
+  { id:"7",category:"gpu",type:"Card đồ họa",name:"Gigabyte RTX 3060 Gaming OC 12GB",price:7490000,oldPrice:8190000,badge:"",brand:"Gigabyte",tags:["GPU","gaming","Gigabyte","RTX"],description:"Card RTX 3060 12GB ổn định cho gaming 1080p.",introduction:"Dung lượng VRAM 12GB, hệ thống tản nhiệt Gaming OC và hiệu suất bền bỉ.",image:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=85" },
+  { id:"8",category:"storage",type:"Ổ cứng SSD",name:"WD Black SN770 1TB NVMe",price:1890000,oldPrice:2190000,badge:"",brand:"Western Digital",tags:["SSD","NVMe","WD","lưu trữ"],description:"SSD NVMe 1TB tối ưu cho gaming và tải dữ liệu.",introduction:"Tốc độ cao, thiết kế không dây buộc, phù hợp làm ổ game hoặc nâng cấp laptop.",image:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=85" },
+  { id:"9",category:"psu",type:"Nguồn máy tính",name:"Corsair RM750e 750W 80 Plus Gold",price:2490000,oldPrice:2790000,badge:"CHÍNH HÃNG",brand:"Corsair",tags:["PSU","750W","Gold","Corsair"],description:"Nguồn máy tính 750W hiệu suất 80 Plus Gold.",introduction:"Nguồn ổn định, quạt 120mm êm ái và đầy đủ bảo vệ cho cấu hình PC tầm trung.",image:"https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=800&q=85" },
+  { id:"10",category:"case",type:"Vỏ máy tính",name:"Cooler Master MasterBox Q300L",price:990000,oldPrice:1290000,badge:"DỄ UPGRADE",brand:"Cooler Master",tags:["Case","mATX","Cooler Master","airflow"],description:"Case mATX nhỏ gọn với luồng khí tốt.",introduction:"Thiết kế linh hoạt, dễ dàng lắp đặt và nâng cấp linh kiện trong không gian compact.",image:"https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=85" },
+  { id:"11",category:"cooler",type:"Tản nhiệt",name:"DeepCool AK400 Air Cooler",price:690000,oldPrice:790000,badge:"HỜI",brand:"DeepCool",tags:["Cooler","tản khí","DeepCool","120mm"],description:"Tản nhiệt khí hiệu năng cao cho CPU.",introduction:"Quạt 120mm 4-pin, cánh quạt tối ưu luồng khí và giữ CPU hoạt động ổn định.",image:"https://images.unsplash.com/photo-1591238372338-22d30c883a86?auto=format&fit=crop&w=800&q=85" },
+  { id:"12",category:"laptop",type:"Laptop gaming",name:"ASUS TUF Gaming F15",price:21990000,oldPrice:23990000,badge:"MỚI",brand:"ASUS",tags:["Laptop","gaming","ASUS","TUF"],description:"Laptop gaming hiệu năng mạnh với màn hình 144Hz.",introduction:"Thiết kế bền bỉ, vi xử lý mạnh và card đồ họa rời phù hợp game, học tập và làm việc.",image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=85" },
+  { id:"13",category:"laptop",type:"Laptop văn phòng",name:"Lenovo ThinkPad E14 Gen 5",price:16990000,oldPrice:18990000,badge:"DOANH NHÂN",brand:"Lenovo",tags:["Laptop","văn phòng","Lenovo","ThinkPad"],description:"Laptop bền bỉ cho công việc văn phòng.",introduction:"Bàn phím thoải mái, pin ổn định và thiết kế chuyên nghiệp cho môi trường làm việc.",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=85" },
+  { id:"14",category:"other",type:"Màn hình",name:"LG UltraGear 27GN600 27 inch",price:4990000,oldPrice:5490000,badge:"144Hz",brand:"LG",tags:["Màn hình","gaming","144Hz","IPS"],description:"Màn hình gaming IPS 27 inch 144Hz.",introduction:"Thời gian phản hồi nhanh, hình ảnh màu sắc tốt và độ mượt cao khi chơi game.",image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85" },
+  { id:"15",category:"other",type:"Bàn phím cơ",name:"Logitech G Pro TKL Mechanical",price:2590000,oldPrice:2890000,badge:"ESPORTS",brand:"Logitech",tags:["Bàn phím","TKL","gaming","mechanical"],description:"Bàn phím cơ TKL tốc độ phản hồi cao.",introduction:"Thiết kế nhỏ gọn dành cho esports, hành trình phím chính xác và đèn RGB.",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=85" }
 ];
+let products = defaultProducts;
+try {
+  const storedValue = localStorage.getItem("nanallyCustomProducts");
+  if (storedValue !== null) {
+    const managedProducts = JSON.parse(storedValue);
+    if (Array.isArray(managedProducts)) {
+      const existingIds = new Set(managedProducts.map(item => String(item.id)));
+      products = [
+        ...managedProducts,
+        ...defaultProducts.filter(item => !existingIds.has(String(item.id)))
+      ];
+    }
+  }
+} catch (error) {
+  products = defaultProducts;
+}
 const money = value => new Intl.NumberFormat("vi-VN").format(value) + "₫";
 const grid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
@@ -19,7 +42,16 @@ function renderProducts() {
   const query = searchInput.value.trim().toLocaleLowerCase("vi");
   let shown = products.filter(product => {
     const categoryMatches = activeCategory === "all" || product.category === activeCategory;
-    const queryMatches = (product.name + " " + product.type).toLocaleLowerCase("vi").includes(query);
+    const tags = Array.isArray(product.tags) ? product.tags.join(" ") : "";
+    const searchable = [
+      product.name,
+      product.type,
+      product.category,
+      product.brand,
+      product.badge,
+      tags
+    ].join(" ");
+    const queryMatches = searchable.toLocaleLowerCase("vi").includes(query);
     return categoryMatches && queryMatches;
   });
   if (sortSelect.value === "low") shown = shown.slice().sort((a, b) => a.price - b.price);
@@ -32,28 +64,24 @@ function renderProducts() {
   grid.innerHTML = shown.map(product => `
     <article class="product-card">
       <div class="product-image">
-        <span class="product-fallback" aria-hidden="true">${product.icon}</span>
         ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
         <button class="favorite" aria-label="Thêm ${product.name} vào yêu thích" aria-pressed="false">♡</button>
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <a class="product-image-link" href="sanpham.html?id=${encodeURIComponent(product.id)}" aria-label="Xem ${product.name}">
+          <img src="${product.image}" alt="${product.name}" loading="lazy">
+        </a>
       </div>
       <div class="product-info">
         <div class="product-type">${product.type}</div>
-        <div class="product-name">${product.name}</div>
-        <div class="rating">${product.rating}<span>(${product.reviews} đánh giá)</span></div>
+        <div class="product-name"><a href="sanpham.html?id=${encodeURIComponent(product.id)}">${product.name}</a></div>
+        ${product.brand ? `<div class="product-brand">${product.brand}</div>` : ""}
+        ${Array.isArray(product.tags) && product.tags.length
+          ? `<div class="product-tags">${product.tags.map(tag => `<span>${tag}</span>`).join("")}</div>`
+          : ""}
         <div class="price-row"><span class="price">${money(product.price)}</span><span class="old-price">${money(product.oldPrice)}</span></div>
         <div class="stock">✓ Còn hàng</div>
         <a class="quote-link" href="#contactModal" data-contact-trigger>☎ &nbsp; Liên hệ báo giá</a>
       </div>
     </article>`).join("");
-  grid.querySelectorAll(".product-image img").forEach(image => {
-    const hideFallback = () => {
-      const fallback = image.parentElement.querySelector(".product-fallback");
-      if (fallback) fallback.hidden = true;
-    };
-    image.addEventListener("load", hideFallback, { once: true });
-    if (image.complete && image.naturalWidth > 0) hideFallback();
-  });
 }
 
 function setCategory(category) {
@@ -330,10 +358,8 @@ if (categoryMenu) {
 }
 
 const contactModal = document.getElementById("contactModal");
-const contactForm = document.getElementById("contactForm");
 function openContactModal() {
   contactModal.classList.add("open");
-  document.getElementById("contactName").focus();
 }
 function closeContactModal() {
   contactModal.classList.remove("open");
@@ -342,6 +368,13 @@ document.addEventListener("click", event => {
   const trigger = event.target.closest("[data-contact-trigger]");
   if (trigger) {
     event.preventDefault();
+    const productCard = trigger.closest(".product-card");
+    const context = productCard ? productCard.querySelector(".product-name")?.textContent.trim() : "";
+    document.getElementById("contactContext").textContent = context
+      ? `Bạn đang quan tâm: ${context}`
+      : "Chọn kênh để được tư vấn và nhận báo giá.";
+    document.getElementById("zaloContactLink").href =
+      "https://zalo.me/0866758960" + (context ? "?text=" + encodeURIComponent("Xin tư vấn sản phẩm: " + context) : "");
     openContactModal();
   }
 });
@@ -351,20 +384,6 @@ contactModal.addEventListener("click", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeContactModal();
-});
-contactForm.addEventListener("submit", event => {
-  event.preventDefault();
-  if (!contactForm.reportValidity()) return;
-
-  const formData = new FormData(contactForm);
-  const message = [
-    `Họ và tên: ${formData.get("name")}`,
-    `Email: ${formData.get("email")}`,
-    `Số điện thoại: ${formData.get("phone")}`,
-    `Địa chỉ: ${formData.get("address")}`
-  ].join("\n");
-  const subject = encodeURIComponent("Yêu cầu tư vấn và báo giá — Nanally PC - Computer");
-  window.location.href = `mailto:hello@gearhub.vn?subject=${subject}&body=${encodeURIComponent(message)}`;
 });
 
 grid.addEventListener("error", event => {

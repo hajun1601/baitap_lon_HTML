@@ -73,4 +73,48 @@ document.getElementById("resetBuild").addEventListener("click", () => {
   renderBuild();
 });
 
+const buildContactModal = document.getElementById("buildContactModal");
+const buildContactButton = document.getElementById("buildContactButton");
+const buildContactSummary = document.getElementById("buildContactSummary");
+
+function openBuildContact() {
+  const selected = Array.from(selects)
+    .map((select, index) => select.value !== ""
+      ? selects[index].closest(".part-row").querySelector("strong").textContent + ": " + select.selectedOptions[0].textContent
+      : "")
+    .filter(Boolean);
+
+  if (!selected.length) {
+    buildContactSummary.innerHTML = "Chưa chọn linh kiện nào.<strong>Tổng tạm tính: " + totalPrice.textContent + "</strong>";
+  } else {
+    buildContactSummary.innerHTML = selected.join("<br>") + "<strong>Tổng tạm tính: " + totalPrice.textContent + "</strong>";
+  }
+
+  const message = [
+    "Xin tư vấn cấu hình PC:",
+    ...selected,
+    "Tổng tạm tính: " + totalPrice.textContent
+  ].join("\n");
+
+  document.getElementById("buildZaloLink").href =
+    "https://zalo.me/0866758960?text=" + encodeURIComponent(message);
+  document.getElementById("buildFacebookLink").href =
+    "https://www.facebook.com/wibusimp1s";
+
+  buildContactModal.classList.add("open");
+}
+
+function closeBuildContact() {
+  buildContactModal.classList.remove("open");
+}
+
+buildContactButton.addEventListener("click", openBuildContact);
+document.querySelector("[data-close-build-contact]").addEventListener("click", closeBuildContact);
+buildContactModal.addEventListener("click", event => {
+  if (event.target === buildContactModal) closeBuildContact();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeBuildContact();
+});
+
 renderBuild();

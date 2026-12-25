@@ -68,7 +68,7 @@
             <section class="category-detail" id="categoryDetail" aria-live="polite" hidden></section>
           </div>
         </details>
-        <a href="/index.html">Trang chủ</a><a href="/index.html#products">Sản phẩm</a><a href="/index.html#promo">Khuyến mãi</a><a href="buildpc.html">Build PC</a><a href="/index.html#footer">Tin công nghệ</a><a href="lienhe.html">Liên hệ</a>
+        <a href="/index.html">Trang chủ</a><a href="/index.html#products">Sản phẩm</a><a href="/index.html#promo">Khuyến mãi</a><a href="buildpc.html">Build PC</a><a href="TinTuc.html">Tin công nghệ</a><a href="lienhe.html">Liên hệ</a>
         <span class="nav-promo">⚡ Deal công nghệ mỗi ngày</span>
       </div>
     </nav>
@@ -145,34 +145,28 @@
   </footer>
 
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-    <form class="modal contact-modal" id="contactForm">
+    <div class="modal contact-modal">
       <div class="modal-head">
         <div><h2 id="contactTitle">Liên hệ &amp; yêu cầu báo giá</h2><p>Để lại thông tin, Nanally PC - Computer sẽ liên hệ tư vấn cho bạn.</p></div>
         <button class="close-modal" type="button" data-close-contact aria-label="Đóng">×</button>
       </div>
-      <div class="contact-fields">
-        <div class="contact-field">
-          <label for="contactName">Họ và tên</label>
-          <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required>
-        </div>
-        <div class="contact-field">
-          <label for="contactEmail">Email</label>
-          <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="ban@email.com" required>
-        </div>
-        <div class="contact-field">
-          <label for="contactPhone">Số điện thoại</label>
-          <input id="contactPhone" name="phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" required>
-        </div>
-        <div class="contact-field">
-          <label for="contactAddress">Địa chỉ</label>
-          <input id="contactAddress" name="address" type="text" autocomplete="street-address" placeholder="Số nhà, đường, tỉnh/thành" required>
-        </div>
+      <p class="contact-choice-caption" id="contactContext">Chọn kênh để được tư vấn và nhận báo giá.</p>
+      <div class="contact-choice-grid">
+        <a class="contact-choice zalo-choice" id="zaloContactLink" href="https://zalo.me/0866758960" target="_blank" rel="noopener noreferrer">
+          <span class="contact-choice-icon">Z</span>
+          <span><strong>Zalo</strong><small>Nhắn tin nhanh</small></span>
+          <b>→</b>
+        </a>
+        <a class="contact-choice facebook-choice" id="facebookContactLink" href="https://www.facebook.com/wibusimp1s" target="_blank" rel="noopener noreferrer">
+          <span class="contact-choice-icon">f</span>
+          <span><strong>Facebook</strong><small>Chat trực tiếp</small></span>
+          <b>→</b>
+        </a>
       </div>
-      <p class="contact-disclaimer">Nhấn gửi để mở ứng dụng email và gửi yêu cầu đến Nanally PC - Computer.</p>
-      <button class="btn" type="submit">Gửi yêu cầu báo giá</button>
-    </form>
+    </div>
   </div>
 
+  <script src="ass/theme.js" defer></script>
   <script src="ass/script.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171014">
+  <title>Quản trị Nanally PC</title>
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="256x256">
+  <link rel="stylesheet" href="ass/style.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <div class="top-links"><a href="index.html">Trang chủ</a><a href="TinTuc.html">Tin công nghệ</a></div>
+      <span class="top-note">Quản trị cửa hàng</span>
+      <a href="tel:0866758960">☎ Hotline: 0866758960</a>
+    </div>
+  </div>
+  <header class="header">
+    <div class="wrap header-main">
+      <a class="brand" href="index.html" aria-label="Nanally PC - Computer trang chủ">
+        <span class="brand-mark">NP</span>
+        <span><span class="brand-name">NANALLY <span>PC</span></span><span class="brand-caption"> COMPUTER</span></span>
+      </a>
+      <a class="header-contact" href="index.html">← &nbsp; Xem website</a>
+    </div>
+  </header>
+
+  <main class="wrap admin-page">
+    <nav class="breadcrumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span> / </span><span>Quản trị</span></nav>
+    <section class="admin-heading">
+      <h1>Quản trị Nanally PC</h1>
+      <p>Quản lý sản phẩm và đăng bài viết trực tiếp trên website.</p>
+    </section>
+
+    <div class="admin-tabs" role="tablist" aria-label="Khu vực quản trị">
+      <button class="admin-tab active" type="button" data-admin-tab="products" role="tab" aria-selected="true">Quản lý sản phẩm</button>
+      <button class="admin-tab" type="button" data-admin-tab="posts" role="tab" aria-selected="false">Đăng tin / SEO</button>
+    </div>
+
+    <section class="admin-tab-panel active" id="adminProducts" data-admin-panel="products">
+      <div class="admin-layout">
+        <section class="admin-panel" aria-labelledby="productFormTitle">
+          <h2 id="productFormTitle">Thông tin sản phẩm</h2>
+          <form class="admin-form" id="productForm">
+            <input type="hidden" id="productId">
+            <div class="admin-field full"><label for="productName">Tên sản phẩm *</label><input id="productName" name="name" type="text" required placeholder="Ví dụ: Intel Core i5-14400F"></div>
+            <div class="admin-field"><label for="productCategory">Danh mục *</label><select id="productCategory" name="category" required><option value="cpu">CPU</option><option value="gpu">Card đồ họa</option><option value="mainboard">Mainboard</option><option value="ram">RAM</option><option value="storage">Ổ cứng</option><option value="psu">Nguồn</option><option value="case">Case</option><option value="cooler">Tản nhiệt</option><option value="laptop">Laptop</option><option value="other">Khác</option></select></div>
+            <div class="admin-field"><label for="productType">Loại linh kiện *</label><input id="productType" name="type" type="text" required placeholder="Bộ vi xử lý"></div>
+            <div class="admin-field"><label for="productPrice">Giá bán *</label><input id="productPrice" name="price" type="number" min="0" step="1000" required placeholder="4290000"></div>
+            <div class="admin-field"><label for="productOldPrice">Giá cũ</label><input id="productOldPrice" name="oldPrice" type="number" min="0" step="1000" placeholder="4890000"></div>
+            <div class="admin-field"><label for="productBadge">Nhãn</label><input id="productBadge" name="badge" type="text" placeholder="GIẢM 12%"></div>
+            <div class="admin-field"><label for="productBrand">Hãng</label><input id="productBrand" name="brand" type="text" placeholder="ASUS"></div>
+            <div class="admin-field full"><label for="productTags">Loại tag (cách nhau bằng dấu phẩy)</label><input id="productTags" name="tags" type="text" placeholder="gaming, ASUS, RGB"></div>
+            <div class="admin-field full"><label for="productDescription">Mô tả sản phẩm</label><textarea id="productDescription" name="description" rows="3" placeholder="Tóm tắt ngắn hiển thị trong thông tin sản phẩm"></textarea></div>
+            <div class="admin-field full"><label for="productIntroduction">Giới thiệu sản phẩm</label><textarea id="productIntroduction" name="introduction" rows="5" placeholder="Thông tin chi tiết, đặc điểm nổi bật và đối tượng phù hợp"></textarea></div>
+            <div class="admin-field full"><label for="productImage">Ảnh sản phẩm</label><input id="productImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><input id="productImageUrl" name="imageUrl" type="hidden"><div class="admin-image-preview" id="adminImagePreview"><span>Chưa có ảnh</span></div></div>
+            <div class="admin-actions"><button class="btn" type="submit" id="saveProduct">Thêm sản phẩm</button><button class="btn admin-secondary" type="button" id="cancelEdit" hidden>Hủy sửa</button></div>
+            <p class="admin-status" id="adminStatus" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="admin-panel" aria-labelledby="productListTitle"><h2 id="productListTitle">Tất cả sản phẩm</h2><div class="admin-list" id="adminProductList"></div></section>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel" id="adminPosts" data-admin-panel="posts" hidden>
+      <div class="admin-layout post-layout">
+        <section class="admin-panel" aria-labelledby="postFormTitle">
+          <h2 id="postFormTitle">Thông tin bài viết</h2>
+          <form class="admin-form" id="postForm">
+            <input type="hidden" id="postId">
+            <div class="admin-field full"><label for="postTitle">Tiêu đề bài viết *</label><input id="postTitle" type="text" required maxlength="180" placeholder="Xu hướng phần cứng gaming"></div>
+            <div class="admin-field full"><label for="postSlug">Đường dẫn (slug)</label><input id="postSlug" type="text" placeholder="xu-huong-phan-cung-gaming"><small>Tự tạo từ tiêu đề nếu để trống.</small></div>
+            <div class="admin-field"><label for="postCategory">Danh mục</label><input id="postCategory" type="text" value="Tin công nghệ"></div>
+            <div class="admin-field"><label for="postAuthor">Tác giả</label><input id="postAuthor" type="text" value="Nanally PC"></div>
+            <div class="admin-field full"><label for="postExcerpt">Mô tả ngắn</label><textarea id="postExcerpt" rows="3" maxlength="320" placeholder="Tóm tắt nội dung bài viết"></textarea></div>
+            <div class="admin-field full"><label for="postContent">Nội dung bài viết (HTML) *</label><textarea id="postContent" rows="12" required placeholder="Ví dụ: &lt;h2&gt;Tiêu đề&lt;/h2&gt;&lt;p&gt;Nội dung bài viết&lt;/p&gt;&lt;img src=&quot;../img/baiviet/anh.jpg&quot; alt=&quot;Mô tả&quot;&gt;"></textarea><small>Được phép nhập HTML. Bạn có thể chèn thẻ h1-h6, p, img, a, bảng và đoạn mã.</small></div>
+            <div class="admin-field full"><label for="postInlineImage">Chèn ảnh vào vị trí con trỏ</label><input id="postInlineImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><button class="btn admin-secondary" type="button" id="insertPostImage">Chèn ảnh vào nội dung</button></div>
+            <div class="admin-field full"><label for="postImage">Ảnh đại diện bài viết</label><input id="postImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><input id="postImageUrl" type="hidden"><div class="admin-image-preview" id="postImagePreview"><span>Chưa có ảnh</span></div></div>
+            <fieldset class="seo-fieldset"><legend>Thông tin SEO</legend><div class="admin-field full"><label for="seoTitle">Meta title</label><input id="seoTitle" type="text" maxlength="60" placeholder="Tiêu đề hiển thị trên Google"></div><div class="admin-field full"><label for="seoDescription">Meta description</label><textarea id="seoDescription" rows="3" maxlength="160" placeholder="Mô tả hiển thị trên Google"></textarea></div><div class="admin-field full"><label for="seoKeywords">Từ khóa SEO</label><input id="seoKeywords" type="text" placeholder="linh kiện, build pc, gaming"></div><div class="admin-field full"><label for="seoCanonical">URL canonical</label><input id="seoCanonical" type="url" placeholder="https://ten-mien.com/TinTuc.html"></div></fieldset>
+            <div class="admin-actions"><button class="btn" type="submit" id="savePost">Đăng bài</button><button class="btn admin-secondary" type="button" id="cancelPostEdit" hidden>Hủy sửa</button></div>
+            <p class="admin-status" id="postStatus" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="admin-panel" aria-labelledby="postListTitle"><h2 id="postListTitle">Bài viết đã đăng</h2><div class="admin-post-list" id="adminPostList"></div></section>
+      </div>
+    </section>
+  </main>
+
+  <script src="ass/theme.js" defer></script>
+  <script src="ass/admin.js" defer></script>
+</body>
+</html>

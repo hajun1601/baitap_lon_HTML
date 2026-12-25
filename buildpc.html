@@ -64,7 +64,7 @@
         <p class="summary-caption" id="selectionCount" aria-live="polite">Chưa chọn linh kiện</p>
         <ul class="summary-list" id="summaryList"><li class="summary-empty">Các linh kiện bạn chọn sẽ hiện ở đây.</li></ul>
         <div class="summary-total"><span>Tổng tạm tính</span><strong id="totalPrice" aria-live="polite">0₫</strong></div>
-        <a class="btn summary-contact" href="index.html#contact">Liên hệ tư vấn cấu hình &nbsp; →</a>
+        <button class="btn summary-contact" type="button" id="buildContactButton">Liên hệ tư vấn cấu hình &nbsp; →</button>
         <p class="summary-footnote">Tổng tiền chưa bao gồm phí lắp ráp, vận chuyển hoặc ưu đãi (nếu có).</p>
       </aside>
     </div>
@@ -81,6 +81,28 @@
       <div class="copyright">© 2027 Nanally PC - Computer. Linh kiện chuẩn — trải nghiệm đỉnh.</div>
     </div>
   </footer>
+  <div class="modal-backdrop" id="buildContactModal" role="dialog" aria-modal="true" aria-labelledby="buildContactTitle">
+    <div class="modal contact-modal">
+      <div class="modal-head">
+        <div><h2 id="buildContactTitle">Liên hệ tư vấn cấu hình</h2><p>Chọn kênh để gửi cấu hình và tổng giá cho Nanally PC.</p></div>
+        <button class="close-modal" type="button" data-close-build-contact aria-label="Đóng">×</button>
+      </div>
+      <div class="build-contact-summary" id="buildContactSummary"></div>
+      <div class="contact-choice-grid">
+        <a class="contact-choice zalo-choice" id="buildZaloLink" href="https://zalo.me/0866758960" target="_blank" rel="noopener noreferrer">
+          <span class="contact-choice-icon">Z</span>
+          <span><strong>Zalo</strong><small>Gửi cấu hình qua Zalo</small></span>
+          <b>→</b>
+        </a>
+        <a class="contact-choice facebook-choice" id="buildFacebookLink" href="https://www.facebook.com/wibusimp1s" target="_blank" rel="noopener noreferrer">
+          <span class="contact-choice-icon">f</span>
+          <span><strong>Facebook</strong><small>Gửi cấu hình qua Facebook</small></span>
+          <b>→</b>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script src="ass/theme.js" defer></script>
   <script src="ass/buildpc.js" defer></script>
 </body>
 </html>
