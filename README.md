@@ -289,5 +289,19 @@ Một số chức năng có thể tiếp tục phát triển trong tương lai:
 **Mục đích:** Xây dựng website giới thiệu, trưng bày và quản lý linh kiện máy tính.
 
 ---
+## 11. Nguồn tham khảo
+
+Trong quá trình xây dựng nội dung, tìm hiểu sản phẩm, thông số kỹ thuật, giá bán và các giải pháp phần mềm, dự án có tham khảo thông tin từ những website sau:
+
+| STT | Website | Nội dung tham khảo |
+|---|---|---|
+| 1 | [MuaBanQuyen.com](https://muabanquyen.com/) | Thông tin về phần mềm, bản quyền và các sản phẩm phần mềm. |
+| 2 | [HACOM](https://hacom.vn/) | Thông tin máy tính, laptop, linh kiện, thiết bị công nghệ và cấu hình PC. |
+| 3 | [GEARVN](https://gearvn.com/) | Thông tin linh kiện máy tính, PC Gaming, laptop và thiết bị gaming. |
+| 4 | [FPT Shop](https://fptshop.com.vn/) | Thông tin sản phẩm công nghệ, laptop, máy tính và phụ kiện. |
+| 5 | [Điện máy XANH](https://www.dienmayxanh.com/) | Thông tin thiết bị điện tử, điện máy và sản phẩm công nghệ. |
+| 6 | [SOFT365](https://soft365.vn/) | Thông tin phần mềm bản quyền, giải pháp CNTT và phần mềm doanh nghiệp. |
+
+**Lưu ý:** Các website trên được sử dụng làm nguồn tham khảo thông tin. Giá bán, chương trình khuyến mãi, thông số và tình trạng sản phẩm có thể thay đổi theo thời điểm. Thông tin bản quyền phần mềm cần được kiểm tra với nhà phát hành hoặc đơn vị cung cấp chính thức trước khi sử dụng.
 
 *© Nanally PC - Computer. All rights reserved.*
